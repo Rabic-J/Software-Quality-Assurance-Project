@@ -16,4 +16,8 @@ public class Catalogue {
     public int getCatalogueSize(){
         return catalogue.size();
     }
+
+    Book getBook(int index){
+        return catalogue.get(index);
+    }
 }
