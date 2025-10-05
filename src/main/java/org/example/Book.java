@@ -9,6 +9,6 @@ public class Book {
         this.author = author;
     }
     public String getTitle(){
-        return "";
+        return title;
     }
 }
