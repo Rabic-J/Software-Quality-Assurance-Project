@@ -1,0 +1,19 @@
+package org.example;
+
+import java.util.ArrayList;
+
+public class Catalogue {
+    ArrayList<Book> catalogue;
+
+    public Catalogue(){
+        catalogue = new ArrayList<Book>();
+    }
+
+    public void addBook(Book book){
+        catalogue.add(book);
+    }
+
+    public int getCatalogueSize(){
+        return 0;
+    }
+}
