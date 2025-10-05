@@ -14,6 +14,6 @@ public class Catalogue {
     }
 
     public int getCatalogueSize(){
-        return 0;
+        return catalogue.size();
     }
 }
