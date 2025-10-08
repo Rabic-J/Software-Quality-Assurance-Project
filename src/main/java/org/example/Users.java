@@ -16,4 +16,9 @@ public class Users {
     public int getUserListSize(){
         return users.size();
     }
+
+    public User getUser(int index){
+        return users.get(index);
+    }
+
 }

@@ -16,5 +16,8 @@ public class User {
     public String getPassword() {
         return password;
     }
+    public boolean validUser(){
+        return false;
+    }
 }
 

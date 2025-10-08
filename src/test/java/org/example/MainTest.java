@@ -40,5 +40,23 @@ public class MainTest {
         int size = users.getUserListSize();
         assertEquals(3, size);
     }
+    @Test
+    @DisplayName("Check library User list size has valid usernames")
+    void RESP_02_test_02(){
+
+        InitializeLibrary library = new InitializeLibrary();
+        Users users = library.initializeUsers();
+        int size = users.getUserListSize();
+        boolean valid = true;
+        for (int i = 0; i < size; i++) {
+            valid = users.getUser(i).validUser();
+        }
+
+        assertEquals(true, valid);
+    }
+
+
+    //valid usernames
+    //and passwords
 
 }
