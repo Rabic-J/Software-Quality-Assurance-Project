@@ -57,11 +57,21 @@ public class MainTest {
     }
 
     @Test
-    @DisplayName("Valid credentials result in successful login")
+    @DisplayName("All book statuses are initially set to Available")
     void RESP_03_test_01(){
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
 
+        int size = catalogue.getCatalogueSize();
+        boolean valid = true;
+        for (int i = 0; i < size; i++) {
+            if(!catalogue.getBook(i).getStatus().equals("Available")){
+                valid = false;
+                break;
+            }
+        }
 
-        assertEquals(true, valid);
+        assertTrue(valid);
     }
 
 
