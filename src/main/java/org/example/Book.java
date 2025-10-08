@@ -19,6 +19,6 @@ public class Book {
     }
 
     public String getStatus() {
-        return "";
+        return status;
     }
 }
