@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class MainTest {
 
@@ -41,7 +42,7 @@ public class MainTest {
         assertEquals(3, size);
     }
     @Test
-    @DisplayName("Check library User list size has valid usernames")
+    @DisplayName("Check library User list has valid usernames and passwords")
     void RESP_02_test_02(){
 
         InitializeLibrary library = new InitializeLibrary();
@@ -52,11 +53,16 @@ public class MainTest {
             valid = users.getUser(i).validUser();
         }
 
+        assertTrue(valid);
+    }
+
+    @Test
+    @DisplayName("Valid credentials result in successful login")
+    void RESP_03_test_01(){
+
+
         assertEquals(true, valid);
     }
 
-
-    //valid usernames
-    //and passwords
 
 }
