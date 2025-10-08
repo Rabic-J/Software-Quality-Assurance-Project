@@ -57,7 +57,7 @@ public class MainTest {
     }
 
     @Test
-    @DisplayName("All book statuses are initially set to Available")
+    @DisplayName("Check book statuses are initially set to Available")
     void RESP_03_test_01(){
         InitializeLibrary library = new InitializeLibrary();
         Catalogue catalogue = library.initializeLibrary();
@@ -70,9 +70,25 @@ public class MainTest {
                 break;
             }
         }
-
         assertTrue(valid);
     }
+    @Test
+    @DisplayName("Check all borrower accounts have zero borrowed books initially")
+    void RESP_04_test_01(){
+        InitializeLibrary library = new InitializeLibrary();
+        Users users = library.initializeUsers();
+
+        int size = users.getUserListSize();
+        boolean valid = true;
+        for (int i = 0; i < size; i++) {
+            if(users.getUser(i).getBorrowedBookSize()!=0){
+                valid = false;
+                break;
+            }
+        }
+        assertTrue(valid);
+    }
+
 
 
 }
