@@ -24,7 +24,7 @@ public class User {
         return !userName.isEmpty() && !password.isEmpty();
     }
     public int getBorrowedBookSize(){
-        return 1;
+        return borrowed_books.size();
     }
 }
 
