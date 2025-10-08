@@ -17,7 +17,7 @@ public class User {
         return password;
     }
     public boolean validUser(){
-        return false;
+        return !userName.isEmpty() && !password.isEmpty();
     }
 }
 
