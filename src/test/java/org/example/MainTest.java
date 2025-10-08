@@ -29,4 +29,16 @@ public class MainTest {
         String title = book.getTitle();
         assertEquals("Great Gatsby",title);
     }
+
+    @Test
+    @DisplayName("Check library User list size is 3")
+    void RESP_02_test_01(){
+
+        InitializeLibrary library = new InitializeLibrary();
+        Users users = library.initializeUsers();
+
+        int size = users.getUserListSize();
+        assertEquals(3, size);
+    }
+
 }

@@ -1,0 +1,19 @@
+package org.example;
+
+import java.util.ArrayList;
+
+public class Users {
+    ArrayList<User> users;
+
+    public Users(){
+        users = new ArrayList<User>();
+    }
+
+    public void addUser(User user){
+        users.add(user);
+    }
+
+    public int getUserListSize(){
+        return 0;
+    }
+}

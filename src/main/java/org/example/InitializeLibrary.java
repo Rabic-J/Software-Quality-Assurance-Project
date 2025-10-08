@@ -3,6 +3,7 @@ package org.example;
 public class InitializeLibrary {
 
     Catalogue catalogue = new Catalogue();
+    Users users = new Users();
 
     public Catalogue initializeLibrary(){
         catalogue.addBook(new Book("Great Gatsby", "F. Scott FitzGerald"));
@@ -27,5 +28,13 @@ public class InitializeLibrary {
         catalogue.addBook(new Book("The Da Vinci Code", "Dan Brown"));
 
         return catalogue;
+    }
+
+    public Users initializeUsers(){
+        users.addUser(new User("Myla","1234567"));
+        users.addUser(new User("Sherma","1234567"));
+        users.addUser(new User("Shakra","1234567"));
+
+        return users;
     }
 }
