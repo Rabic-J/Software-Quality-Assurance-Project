@@ -22,6 +22,9 @@ public class Users {
     }
 
     public User matchingUser(String username, String password){
+        for (int i = 0; i < this.getUserListSize(); i++) {
+            if(getUser(i).getUserName().equals(username)&&getUser(i).getPassword().equals(password)) return getUser(i);
+        }
         return null;
     }
 
