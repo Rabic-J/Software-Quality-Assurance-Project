@@ -46,6 +46,10 @@ public class LibrarySystem {
                 return hold.getTitle() + " is now available";
             }
         }
-    return null;
+    return "";
+    }
+
+    public String mainMenu(){
+        return "";
     }
 }

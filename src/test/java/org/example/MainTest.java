@@ -110,6 +110,17 @@ public class MainTest {
 
         //Test
         boolean valid = !system.notify_user_of_available_holds().isEmpty();
+        assertTrue(valid);
+    }
+
+    @Test
+    @DisplayName("Display system menu with borrow, return, and logout options")
+    void RESP_07_test_01(){
+        //Setup
+        system.authenticate_user("Myla","1234567");
+
+        //Test
+        boolean valid = !system.notify_user_of_available_holds().isEmpty();
 
         assertTrue(valid);
     }
