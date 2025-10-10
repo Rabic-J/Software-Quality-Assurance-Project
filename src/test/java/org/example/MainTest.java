@@ -113,6 +113,17 @@ public class MainTest {
 
         assertTrue(valid);
     }
+
+    @Test
+    @DisplayName("Display system menu with borrow, return, and logout options")
+    void RESP_07_test_01() {
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+
+        //Test
+        boolean valid = !system.mainMenu().isEmpty();
+        assertTrue(valid);
+    }
     /*
     @Test
     @DisplayName("")
