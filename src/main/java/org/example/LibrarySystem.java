@@ -14,8 +14,13 @@ public class LibrarySystem {
     }
 
     public String notify_user_of_available_holds(){
-
-
-    return "";
+        for (int i = 0; i < active_user.holds.size(); i++) {
+            Book hold = active_user.holds.get(i);
+            User next_user_in_line = hold.hold_queue.getFirst();
+            if (hold.getStatus().equals("Available") && next_user_in_line == active_user){
+                return hold.getTitle() + " is now available";
+            }
+        }
+    return null;
     }
 }
