@@ -52,9 +52,9 @@ public class LibrarySystem {
     public String mainMenu(){
         return """
                 Library System
-                0 - Borrow a book
-                1 - Return a book
-                3 - Logout
+                    0 - Borrow a book
+                    1 - Return a book
+                    3 - Logout
                 """;
     }
 }
