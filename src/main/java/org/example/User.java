@@ -24,12 +24,15 @@ public class User {
     public String getPassword() {
         return password;
     }
+
     public boolean validUser(){
         return !user_name.isEmpty() && !password.isEmpty();
     }
+
     public int getBorrowedBookSize(){
         return borrowed_books.size();
     }
+
     public boolean placeHold(Book book){
         if(borrowed_books.size()<book_limit){
             holds.add(book);

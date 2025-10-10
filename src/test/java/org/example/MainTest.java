@@ -125,7 +125,7 @@ public class MainTest {
     void RESP_07_test_01() {
         //Setup
         system.authenticate_user("Myla", "1234567");
-        String display = system.mainMenu();
+        String display = system.main_menu();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -137,7 +137,18 @@ public class MainTest {
 //  UC-02 – Borrow Book
 ///////////////////////////////////////////////////////////////////*/
 
+    @Test
+    @DisplayName("Check correct count of borrowed books is shown")
+    void RESP_08_test_01() {
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        String display = system.borrow_book_count();
 
+        //Test
+        boolean valid = !display.isEmpty();
+        System.out.print(display);
+        assertTrue(valid);
+    }
 
 
 

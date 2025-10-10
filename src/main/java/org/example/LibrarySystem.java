@@ -43,18 +43,22 @@ public class LibrarySystem {
             Book hold = active_user.holds.get(i);
             User next_user_in_line = hold.hold_queue.getFirst();
             if (hold.getStatus().equals("Available") && next_user_in_line == active_user){
-                return hold.getTitle() + " is now available";
+                return "NOTICE: " + hold.getTitle() + " is now available";
             }
         }
-    return "";
+        return "";
     }
 
-    public String mainMenu(){
+    public String main_menu(){
         return """
                 Library System
                     0 - Borrow a book
                     1 - Return a book
                     3 - Logout
                 """;
+    }
+
+    public String borrow_book_count(){
+        return "";
     }
 }
