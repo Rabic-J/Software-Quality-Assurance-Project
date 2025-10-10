@@ -7,7 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
-
+/*//////////////////////////////////////////////////////////////////
+//  Setup
+///////////////////////////////////////////////////////////////////*/
     LibrarySystem system;
     Catalogue catalogue;
     Users users;
@@ -19,7 +21,9 @@ public class MainTest {
         users = system.users;
     }
 
-
+/*//////////////////////////////////////////////////////////////////
+//  UC-01 – User Login
+///////////////////////////////////////////////////////////////////*/
     @Test
     @DisplayName("Check library catalogue size is 20")
     void RESP_01_test_01(){
@@ -107,9 +111,11 @@ public class MainTest {
         system.authenticate_user("Myla","1234567");
         Book test_book = system.catalogue.getBook(0);
         system.active_user.placeHold(test_book);
+        String display = system.notify_user_of_available_holds();
 
         //Test
-        boolean valid = !system.notify_user_of_available_holds().isEmpty();
+        boolean valid = !display.isEmpty();
+        System.out.print(display);
 
         assertTrue(valid);
     }
@@ -119,11 +125,25 @@ public class MainTest {
     void RESP_07_test_01() {
         //Setup
         system.authenticate_user("Myla", "1234567");
+        String display = system.mainMenu();
 
         //Test
-        boolean valid = !system.mainMenu().isEmpty();
+        boolean valid = !display.isEmpty();
+        System.out.print(display);
         assertTrue(valid);
     }
+
+/*//////////////////////////////////////////////////////////////////
+//  UC-02 – Borrow Book
+///////////////////////////////////////////////////////////////////*/
+
+
+
+
+
+
+
+
     /*
     @Test
     @DisplayName("")
@@ -134,4 +154,20 @@ public class MainTest {
         assertTrue(true);
     }
     */
+
+/*//////////////////////////////////////////////////////////////////
+//  UC-03 – Return Book
+///////////////////////////////////////////////////////////////////*/
+
+
+
+
+
+
+
+/*//////////////////////////////////////////////////////////////////
+//  UC-04 – Logout
+///////////////////////////////////////////////////////////////////*/
+
+
 }
