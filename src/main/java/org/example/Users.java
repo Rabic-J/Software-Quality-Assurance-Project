@@ -21,4 +21,8 @@ public class Users {
         return users.get(index);
     }
 
+    public User matchingUser(String username, String password){
+        return null;
+    }
+
 }

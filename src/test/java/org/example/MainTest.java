@@ -3,8 +3,7 @@ package org.example;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
 
@@ -88,7 +87,22 @@ public class MainTest {
         }
         assertTrue(valid);
     }
+    @Test
+    @DisplayName("Valid username and password results in successful login")
+    void RESP_05_test_01(){
+        LibrarySystem system = new LibrarySystem();
+        boolean valid = system.authenticate_user("Myla","1234567");
+        assertTrue(valid);
+    }
 
+    /*
+    @Test
+    @DisplayName("")
+    void RESP_0X_test_0X(){
+        LibrarySystem system = new LibrarySystem();
+        Users users = system.users;
 
-
+        assertTrue(true);
+    }
+    */
 }
