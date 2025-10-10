@@ -59,6 +59,6 @@ public class LibrarySystem {
     }
 
     public String borrow_book_count(){
-        return "";
+        return "Borrowed book count: " + active_user.getBorrowedBookSize();
     }
 }
