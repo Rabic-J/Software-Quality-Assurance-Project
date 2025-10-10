@@ -1,5 +1,6 @@
 package org.example;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -7,25 +8,32 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
 
+    LibrarySystem system;
+    Catalogue catalogue;
+    Users users;
+
+    @BeforeEach
+    void setup(){
+        system = new LibrarySystem();
+        catalogue = system.catalogue;
+        users = system.users;
+    }
+
+
     @Test
     @DisplayName("Check library catalogue size is 20")
     void RESP_01_test_01(){
-        InitializeLibrary library = new InitializeLibrary();
-        Catalogue catalogue = library.initializeLibrary();
-
         int size = catalogue.getCatalogueSize();
-
         assertEquals(20, size);
     }
 
     @Test
     @DisplayName("Check library catalogue for valid book - Great Gatsby.")
     void RESP_01_test_02(){
-
-        InitializeLibrary library = new InitializeLibrary();
-        Catalogue catalogue = library.initializeLibrary();
-
+        //Setup
         Book book = catalogue.getBook(0);
+
+        //Test
         String title = book.getTitle();
         assertEquals("Great Gatsby",title);
     }
@@ -33,36 +41,32 @@ public class MainTest {
     @Test
     @DisplayName("Check library User list size is 3")
     void RESP_02_test_01(){
-
-        InitializeLibrary library = new InitializeLibrary();
-        Users users = library.initializeUsers();
-
-        int size = users.getUserListSize();
+        int size = users.getUsersListSize();
         assertEquals(3, size);
     }
+
     @Test
     @DisplayName("Check library User list has valid usernames and passwords")
     void RESP_02_test_02(){
-
-        InitializeLibrary library = new InitializeLibrary();
-        Users users = library.initializeUsers();
-        int size = users.getUserListSize();
+        //Setup
+        int size = users.getUsersListSize();
         boolean valid = true;
+
+        //Test
         for (int i = 0; i < size; i++) {
             valid = users.getUser(i).validUser();
         }
-
         assertTrue(valid);
     }
 
     @Test
     @DisplayName("Check book statuses are initially set to Available")
     void RESP_03_test_01(){
-        InitializeLibrary library = new InitializeLibrary();
-        Catalogue catalogue = library.initializeLibrary();
-
+        //Setup
         int size = catalogue.getCatalogueSize();
         boolean valid = true;
+
+        //Test
         for (int i = 0; i < size; i++) {
             if(!catalogue.getBook(i).getStatus().equals("Available")){
                 valid = false;
@@ -71,14 +75,14 @@ public class MainTest {
         }
         assertTrue(valid);
     }
+
     @Test
     @DisplayName("Check all borrower accounts have zero borrowed books initially")
     void RESP_04_test_01(){
         //Setup
-        InitializeLibrary library = new InitializeLibrary();
-        Users users = library.initializeUsers();
-        int size = users.getUserListSize();
+        int size = users.getUsersListSize();
         boolean valid = true;
+
         //Test
         for (int i = 0; i < size; i++) {
             if(users.getUser(i).getBorrowedBookSize()!=0){
@@ -88,10 +92,10 @@ public class MainTest {
         }
         assertTrue(valid);
     }
+
     @Test
     @DisplayName("Valid username and password results in session established")
     void RESP_05_test_01(){
-        LibrarySystem system = new LibrarySystem();
         boolean valid = system.authenticate_user("Myla","1234567");
         assertTrue(valid);
     }
@@ -100,7 +104,6 @@ public class MainTest {
     @DisplayName("If a held book becomes available, user is notified on login")
     void RESP_06_test_01(){
         //Setup
-        LibrarySystem system = new LibrarySystem();
         system.authenticate_user("Myla","1234567");
         Book test_book = system.catalogue.getBook(0);
         system.active_user.placeHold(test_book);

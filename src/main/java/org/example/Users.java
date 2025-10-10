@@ -13,7 +13,7 @@ public class Users {
         users.add(user);
     }
 
-    public int getUserListSize(){
+    public int getUsersListSize(){
         return users.size();
     }
 
@@ -21,9 +21,9 @@ public class Users {
         return users.get(index);
     }
 
-    public User matchingUser(String username, String password){
-        for (int i = 0; i < this.getUserListSize(); i++) {
-            if(getUser(i).getUserName().equals(username)&&getUser(i).getPassword().equals(password)) return getUser(i);
+    public User matchingUser(String user_name, String password){
+        for (int i = 0; i < this.getUsersListSize(); i++) {
+            if(getUser(i).getUserName().equals(user_name)&&getUser(i).getPassword().equals(password)) return getUser(i);
         }
         return null;
     }

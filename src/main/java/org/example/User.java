@@ -3,14 +3,14 @@ package org.example;
 import java.util.ArrayList;
 
 public class User {
-    String userName;
+    String user_name;
     String password;
     ArrayList<Book> borrowed_books;
     int book_limit;
     ArrayList<Book> holds;
 
-    User(String userName, String password){
-        this.userName = userName;
+    User(String user_name, String password){
+        this.user_name = user_name;
         this.password = password;
         this.borrowed_books = new ArrayList<Book>();
         this.book_limit = 3;
@@ -18,14 +18,14 @@ public class User {
     }
 
     public String getUserName() {
-        return userName;
+        return user_name;
     }
 
     public String getPassword() {
         return password;
     }
     public boolean validUser(){
-        return !userName.isEmpty() && !password.isEmpty();
+        return !user_name.isEmpty() && !password.isEmpty();
     }
     public int getBorrowedBookSize(){
         return borrowed_books.size();
