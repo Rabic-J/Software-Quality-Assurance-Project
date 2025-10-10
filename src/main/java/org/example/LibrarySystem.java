@@ -7,15 +7,15 @@ public class LibrarySystem {
 
     User active_user = null;
 
-    public void login(){
-        //Print log page later
-
-
-    }
-
     public Boolean authenticate_user(String username, String password){
         this.active_user = users.matchingUser(username,password);
         return active_user != null;
 
+    }
+
+    public String notify_user_of_available_holds(){
+
+
+    return "";
     }
 }

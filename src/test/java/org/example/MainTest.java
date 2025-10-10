@@ -74,11 +74,12 @@ public class MainTest {
     @Test
     @DisplayName("Check all borrower accounts have zero borrowed books initially")
     void RESP_04_test_01(){
+        //Setup
         InitializeLibrary library = new InitializeLibrary();
         Users users = library.initializeUsers();
-
         int size = users.getUserListSize();
         boolean valid = true;
+        //Test
         for (int i = 0; i < size; i++) {
             if(users.getUser(i).getBorrowedBookSize()!=0){
                 valid = false;
@@ -88,13 +89,27 @@ public class MainTest {
         assertTrue(valid);
     }
     @Test
-    @DisplayName("Valid username and password results in successful login")
+    @DisplayName("Valid username and password results in session established")
     void RESP_05_test_01(){
         LibrarySystem system = new LibrarySystem();
         boolean valid = system.authenticate_user("Myla","1234567");
         assertTrue(valid);
     }
 
+    @Test
+    @DisplayName("If a held book becomes available, user is notified on login")
+    void RESP_06_test_01(){
+        //Setup
+        LibrarySystem system = new LibrarySystem();
+        system.authenticate_user("Myla","1234567");
+        Book test_book = system.catalogue.getBook(0);
+        system.active_user.placeHold(test_book);
+
+        //Test
+        boolean valid = !system.notify_user_of_available_holds().isEmpty();
+
+        assertTrue(valid);
+    }
     /*
     @Test
     @DisplayName("")
