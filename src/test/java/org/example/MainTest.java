@@ -258,6 +258,24 @@ public class MainTest {
         assertEquals("Notification: You already have this book on hold", system.alreadyOnHoldNotification());
     }
 
+    @Test
+    @DisplayName("User already has book")
+    void RESP_15_test_01(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        active_user.borrowed_books.add(book);
+
+        //Test
+        assertTrue(users.userHasBook(book));
+    }
+
+/*//////////////////////////////////////////////////////////////////
+//  UC-03 – Return Book
+///////////////////////////////////////////////////////////////////*/
+
+
 
 
 
@@ -269,16 +287,6 @@ public class MainTest {
         assertTrue(true);
     }
     */
-
-/*//////////////////////////////////////////////////////////////////
-//  UC-03 – Return Book
-///////////////////////////////////////////////////////////////////*/
-
-
-
-
-
-
 
 /*//////////////////////////////////////////////////////////////////
 //  UC-04 – Logout
