@@ -101,7 +101,7 @@ public class MainTest {
     @Test
     @DisplayName("Valid username and password results in session established")
     void RESP_05_test_01(){
-        boolean valid = system.authenticate_user("Myla","1234567");
+        boolean valid = system.authenticateUser("Myla","1234567");
         assertTrue(valid);
     }
 
@@ -109,10 +109,10 @@ public class MainTest {
     @DisplayName("If a held book becomes available, user is notified on login")
     void RESP_06_test_01(){
         //Setup
-        system.authenticate_user("Myla","1234567");
+        system.authenticateUser("Myla","1234567");
         Book test_book = system.catalogue.getBook(0);
         system.active_user.placeHold(test_book);
-        String display = system.notify_user_of_available_holds();
+        String display = system.notifyUserOfAvailableHolds();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -125,8 +125,8 @@ public class MainTest {
     @DisplayName("Display system menu with borrow, return, and logout options")
     void RESP_07_test_01() {
         //Setup
-        system.authenticate_user("Myla", "1234567");
-        String display = system.main_menu();
+        system.authenticateUser("Myla", "1234567");
+        String display = system.mainMenu();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -142,8 +142,8 @@ public class MainTest {
     @DisplayName("Check correct count of borrowed books is shown")
     void RESP_08_test_01() {
         //Setup
-        system.authenticate_user("Myla", "1234567");
-        String display = system.borrow_book_count();
+        system.authenticateUser("Myla", "1234567");
+        String display = system.borrowBookCount();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -155,8 +155,8 @@ public class MainTest {
     @DisplayName("Display full book collection")
     void RESP_09_test_01(){
         //Setup
-        system.authenticate_user("Myla", "1234567");
-        String display = system.borrow_book_menu();
+        system.authenticateUser("Myla", "1234567");
+        String display = system.borrowBookMenu();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -168,9 +168,9 @@ public class MainTest {
     @DisplayName("Selected book is correctly displayed for confirmation")
     void RESP_10_test_01(){
         //Setup
-        system.authenticate_user("Myla", "1234567");
+        system.authenticateUser("Myla", "1234567");
         Book book = catalogue.getBook(0);
-        String display = system.selected_book_confirmation(book);
+        String display = system.selectedBookConfirmation(book);
 
         //Test
         System.out.print(display);
@@ -181,7 +181,7 @@ public class MainTest {
     @DisplayName("System prevents borrowing if book is checked out or on hold")
     void RESP_11_test_01(){
         //Setup
-        system.authenticate_user("Myla", "1234567");
+        system.authenticateUser("Myla", "1234567");
         User active_user = system.active_user;
         Book book1 = catalogue.getBook(0);
         Book book2 = catalogue.getBook(1);
@@ -198,7 +198,7 @@ public class MainTest {
     @DisplayName("Borrowing denied if borrower has 3 books")
     void RESP_12_test_01(){
         //Setup
-        system.authenticate_user("Myla", "1234567");
+        system.authenticateUser("Myla", "1234567");
         User active_user = system.active_user;
         Book book = catalogue.getBook(0);
         Book book1 = catalogue.getBook(1);
@@ -216,7 +216,7 @@ public class MainTest {
     @DisplayName("Due date is 14 days from current date")
     void RESP_13_test_01(){
         //Setup
-        system.authenticate_user("Myla", "1234567");
+        system.authenticateUser("Myla", "1234567");
         User active_user = system.active_user;
         Book book = catalogue.getBook(0);
         String due_date = LocalDate.now().plusDays(14).toString();

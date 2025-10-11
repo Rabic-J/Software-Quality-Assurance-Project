@@ -32,13 +32,13 @@ public class LibrarySystem {
         users.addUser(new User("Shakra","1234567"));
     }
 
-    public Boolean authenticate_user(String username, String password){
+    public Boolean authenticateUser(String username, String password){
         this.active_user = users.matchingUser(username,password);
         return active_user != null;
 
     }
 
-    public String notify_user_of_available_holds(){
+    public String notifyUserOfAvailableHolds(){
         for (int i = 0; i < active_user.holds.size(); i++) {
             Book hold = active_user.holds.get(i);
             User next_user_in_line = hold.hold_queue.getFirst();
@@ -49,12 +49,12 @@ public class LibrarySystem {
         return "";
     }
 
-    public String main_menu(){
+    public String mainMenu(){
         return "Library System - Main Menu\n    0 - Borrow a book\n    1 - Return a book\n    3 - Logout";
     }
 
-    public String borrow_book_menu(){
-        StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrow_book_count() + "\n");
+    public String borrowBookMenu(){
+        StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrowBookCount() + "\n");
         display.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s\n", "Index", "Title", "Author", "Status", "Due Date"));
         for (int i = 0; i < catalogue.getCatalogueSize(); i++) {
             Book b = catalogue.getBook(i);
@@ -64,11 +64,14 @@ public class LibrarySystem {
         return display.toString();
     }
 
-    public String borrow_book_count(){
+    public String borrowBookCount(){
         return "Borrowed book count: " + active_user.getBorrowedBookSize();
     }
 
-    public String selected_book_confirmation(Book book){
+    public String selectedBookConfirmation(Book book){
+        return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
+    }
+    public String holdOffer(Book book){
         return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
     }
 
