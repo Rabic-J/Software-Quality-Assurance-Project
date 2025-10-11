@@ -247,7 +247,7 @@ public class MainTest {
         Book book = catalogue.getBook(0);
 
         //Test
-        assertEquals("Notification: You already have this book checked out", system.holdOffer(book));
+        assertEquals("Notification: You already have this book checked out", system.possessionNotification());
     }
 
 

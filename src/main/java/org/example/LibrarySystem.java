@@ -75,8 +75,8 @@ public class LibrarySystem {
         return String.format("Confirmation: \"%s\" is unavailable, would you like to place on hold?",book.getTitle());
     }
 
-    public String possessionNotification(Book book){
-        return "";
+    public String possessionNotification(){
+        return "Notification: You already have this book checked out";
     }
 
 }
