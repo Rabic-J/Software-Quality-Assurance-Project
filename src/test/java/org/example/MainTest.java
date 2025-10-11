@@ -226,7 +226,17 @@ public class MainTest {
         assertEquals(due_date,book.getDueDate());
     }
 
+    @Test
+    @DisplayName("Hold Offer correctly displayed")
+    void RESP_14_test_01(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
 
+        //Test
+        assertEquals("Confirmation: \"Great Gatsby\" is unavailable place hold?", system.holdOffer(book));
+    }
 
 
 

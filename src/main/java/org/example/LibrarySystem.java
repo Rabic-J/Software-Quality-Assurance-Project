@@ -67,12 +67,12 @@ public class LibrarySystem {
     public String borrowBookCount(){
         return "Borrowed book count: " + active_user.getBorrowedBookSize()+"\n";
     }
-
     public String selectedBookConfirmation(Book book){
         return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
     }
+
     public String holdOffer(Book book){
-        return String.format("Selected: %s is %s place hold",book.getTitle(),book.getStatus());
+        return "";
     }
 
 }
