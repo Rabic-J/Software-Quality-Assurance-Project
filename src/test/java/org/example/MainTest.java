@@ -250,6 +250,14 @@ public class MainTest {
         assertEquals("Notification: You already have this book checked out", system.possessionNotification());
     }
 
+    @Test
+    @DisplayName("Book already on hold notification correctly displayed")
+    void RESP_14_test_03(){
+
+        //Test
+        assertEquals("Notification: You already have this book on hold", system.alreadyOnHoldNotification());
+    }
+
 
 
 

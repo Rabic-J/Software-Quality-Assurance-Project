@@ -79,4 +79,8 @@ public class LibrarySystem {
         return "Notification: You already have this book checked out";
     }
 
+    public String alreadyOnHoldNotification(){
+        return"";
+    }
+
 }
