@@ -69,7 +69,7 @@ public class LibrarySystem {
     }
 
     public String selected_book_confirmation(Book book){
-        return "";
+        return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
     }
 
 }
