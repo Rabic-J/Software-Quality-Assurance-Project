@@ -80,7 +80,7 @@ public class LibrarySystem {
     }
 
     public String alreadyOnHoldNotification(){
-        return"";
+        return "Notification: You already have this book on hold";
     }
 
 }
