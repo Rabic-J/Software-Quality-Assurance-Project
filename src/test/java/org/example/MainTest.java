@@ -151,7 +151,7 @@ public class MainTest {
     }
 
     @Test
-    @DisplayName("Display full book collection with status and due dates")
+    @DisplayName("Display full book collection")
     void RESP_09_test_01(){
         //Setup
         system.authenticate_user("Myla", "1234567");
@@ -161,6 +161,19 @@ public class MainTest {
         boolean valid = !display.isEmpty();
         System.out.print(display);
         assertTrue(valid);
+    }
+
+    @Test
+    @DisplayName("Selected book is correctly displayed for confirmation")
+    void RESP_10_test_01(){
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        Book book = catalogue.getBook(0);
+        String display = system.check_out_confirmation(book);
+
+        //Test
+        System.out.print(display);
+        assertEquals("Check out: Great Gatsby by F. Scott FitzGerald",display);
     }
 
 
