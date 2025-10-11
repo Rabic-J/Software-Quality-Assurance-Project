@@ -1,7 +1,6 @@
 package org.example;
 
-import jdk.jshell.Snippet;
-
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Book {
@@ -35,7 +34,8 @@ public class Book {
     public void addHold(User user){ hold_queue.add(user); }
 
     public void checkOut(User user){
-            this.borrower=user;
+            this.borrower = user;
             this.status = "Checked Out";
+            this.due_date = LocalDate.now().plusDays(14).toString();
     }
 }

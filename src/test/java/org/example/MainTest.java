@@ -219,7 +219,7 @@ public class MainTest {
         system.authenticate_user("Myla", "1234567");
         User active_user = system.active_user;
         Book book = catalogue.getBook(0);
-        LocalDate due_date = LocalDate.now().plusDays(14);
+        String due_date = LocalDate.now().plusDays(14).toString();
         active_user.borrowBook(book);
 
         //Test
