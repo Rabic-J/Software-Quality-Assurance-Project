@@ -28,8 +28,6 @@ public class Users {
         return null;
     }
 
-    public boolean userHasBook(Book book){
-        return false;
-    }
+
 
 }

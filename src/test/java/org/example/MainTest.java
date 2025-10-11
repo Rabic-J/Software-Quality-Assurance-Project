@@ -268,7 +268,7 @@ public class MainTest {
         active_user.borrowed_books.add(book);
 
         //Test
-        assertTrue(users.userHasBook(book));
+        assertTrue(active_user.userHasBook(book));
     }
 
 /*//////////////////////////////////////////////////////////////////

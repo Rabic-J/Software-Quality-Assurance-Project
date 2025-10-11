@@ -49,5 +49,8 @@ public class User {
         }
         return false;
     }
+    public boolean userHasBook(Book book){
+        return false;
+    }
 }
 
