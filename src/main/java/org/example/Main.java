@@ -27,6 +27,9 @@ public class Main {
                     if(bool){
                         if(user.borrowBook(book)) break;
                         else{
+                            // if user has book
+                            // else if user has hold
+                            // offer hold
                             display(system.holdOffer(book));
                             bool = inputYesNo();
                             if(bool) user.placeHold(book);
@@ -46,6 +49,7 @@ public class Main {
         System.out.println("-----------------------------------------------------------------------------------");
         System.out.println(s);
     }
+
     public static boolean inputYesNo(){
         Scanner scanner = new Scanner(System.in);
         while(true) {
