@@ -50,7 +50,7 @@ public class User {
         return false;
     }
     public boolean userHasBook(Book book){
-        return false;
+        return this.borrowed_books.contains(book);
     }
 }
 
