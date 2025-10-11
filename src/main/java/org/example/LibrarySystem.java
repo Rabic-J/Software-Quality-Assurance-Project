@@ -72,7 +72,7 @@ public class LibrarySystem {
     }
 
     public String holdOffer(Book book){
-        return "";
+        return String.format("Confirmation: \"%s\" is unavailable place hold?",book.getTitle());
     }
 
 }
