@@ -42,9 +42,12 @@ public class User {
         return false;
     }
     public boolean borrowBook(Book book){
-        book.checkOut(this);
-        borrowed_books.add(book);
-        return true;
+        if(book.getStatus().equals("Available")){
+            book.checkOut(this);
+            borrowed_books.add(book);
+            return true;
+        }
+        return false;
     }
 }
 
