@@ -259,7 +259,7 @@ public class MainTest {
     }
 
     @Test
-    @DisplayName("User already has book")
+    @DisplayName("User already has book checked out")
     void RESP_15_test_01(){
         //Setup
         system.authenticateUser("Myla", "1234567");
@@ -269,6 +269,19 @@ public class MainTest {
 
         //Test
         assertTrue(active_user.userHasBook(book));
+    }
+
+    @Test
+    @DisplayName("User already has book on hold")
+    void RESP_15_test_02(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        active_user.holds.add(book);
+
+        //Test
+        assertTrue(active_user.userHasHold(book));
     }
 
 /*//////////////////////////////////////////////////////////////////

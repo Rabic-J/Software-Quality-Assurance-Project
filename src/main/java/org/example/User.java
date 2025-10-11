@@ -52,5 +52,8 @@ public class User {
     public boolean userHasBook(Book book){
         return this.borrowed_books.contains(book);
     }
+    public boolean userHasHold(Book book){
+        return false;
+    }
 }
 
