@@ -42,7 +42,7 @@ public class User {
         return false;
     }
     public boolean borrowBook(Book book){
-        if(book.getStatus().equals("Available")){
+        if(borrowed_books.size()<book_limit && book.getStatus().equals("Available")){
             book.checkOut(this);
             borrowed_books.add(book);
             return true;
