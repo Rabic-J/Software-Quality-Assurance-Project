@@ -72,7 +72,11 @@ public class LibrarySystem {
     }
 
     public String holdOffer(Book book){
-        return String.format("Confirmation: \"%s\" is unavailable place hold?",book.getTitle());
+        return String.format("Confirmation: \"%s\" is unavailable, would you like to place on hold?",book.getTitle());
+    }
+
+    public String possessionNotification(Book book){
+        return "";
     }
 
 }

@@ -235,7 +235,19 @@ public class MainTest {
         Book book = catalogue.getBook(0);
 
         //Test
-        assertEquals("Confirmation: \"Great Gatsby\" is unavailable place hold?", system.holdOffer(book));
+        assertEquals("Confirmation: \"Great Gatsby\" is unavailable, would you like to place on hold?", system.holdOffer(book));
+    }
+
+    @Test
+    @DisplayName("Book already in possession notification correctly displayed")
+    void RESP_14_test_02(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+
+        //Test
+        assertEquals("Notification: You already have this book checked out", system.holdOffer(book));
     }
 
 
