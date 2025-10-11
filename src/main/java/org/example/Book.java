@@ -16,7 +16,7 @@ public class Book {
         this.author = author;
         this.status = status;
         this.borrower = null;
-        this.due_date = null;
+        this.due_date = "--------";
         this.hold_queue = new ArrayList<User>();
     }
     public String getTitle(){

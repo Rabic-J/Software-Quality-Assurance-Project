@@ -43,7 +43,7 @@ public class LibrarySystem {
             Book hold = active_user.holds.get(i);
             User next_user_in_line = hold.hold_queue.getFirst();
             if (hold.getStatus().equals("Available") && next_user_in_line == active_user){
-                return String.format("NOTICE: %s is now available",hold.getTitle());
+                return String.format("NOTICE: %s is now available\n",hold.getTitle());
             }
         }
         return "";
@@ -54,25 +54,25 @@ public class LibrarySystem {
     }
 
     public String borrowBookMenu(){
-        StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrowBookCount() + "\n");
-        display.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s\n", "Index", "Title", "Author", "Status", "Due Date"));
+        StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrowBookCount());
+        display.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s", "Index", "Title", "Author", "Status", "Due Date"));
         for (int i = 0; i < catalogue.getCatalogueSize(); i++) {
             Book b = catalogue.getBook(i);
-            display.append(String.format("  %5d - %-30.30s  %-20.20s  %-9s  %8s\n", i, b.getTitle(), b.getAuthor(), b.getStatus(), b.getDueDate()));
+            display.append(String.format("\n  %5d - %-30.30s  %-20.20s  %-9s  %8s", i, b.getTitle(), b.getAuthor(), b.getStatus(), b.getDueDate()));
         }
 
         return display.toString();
     }
 
     public String borrowBookCount(){
-        return "Borrowed book count: " + active_user.getBorrowedBookSize();
+        return "Borrowed book count: " + active_user.getBorrowedBookSize()+"\n";
     }
 
     public String selectedBookConfirmation(Book book){
         return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
     }
     public String holdOffer(Book book){
-        return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
+        return String.format("Selected: %s is %s place hold",book.getTitle(),book.getStatus());
     }
 
 }
