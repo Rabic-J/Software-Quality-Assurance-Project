@@ -68,7 +68,8 @@ public class LibrarySystem {
         return "Borrowed book count: " + active_user.getBorrowedBookSize();
     }
 
-    public String check_out_confirmation(Book book){
-        return String.format("Check out: %s by %s",book.getTitle(),book.getAuthor());
+    public String selected_book_confirmation(Book book){
+        return "";
     }
+
 }

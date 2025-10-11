@@ -169,12 +169,15 @@ public class MainTest {
         //Setup
         system.authenticate_user("Myla", "1234567");
         Book book = catalogue.getBook(0);
-        String display = system.check_out_confirmation(book);
+        String display = system.selected_book_confirmation(book);
 
         //Test
         System.out.print(display);
-        assertEquals("Check out: Great Gatsby by F. Scott FitzGerald",display);
+        assertEquals("Selected: Great Gatsby by F. Scott FitzGerald",display);
     }
+
+
+
 
 
 
