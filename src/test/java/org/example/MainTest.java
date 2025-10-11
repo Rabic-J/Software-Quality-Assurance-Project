@@ -3,6 +3,7 @@ package org.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -211,7 +212,19 @@ public class MainTest {
         assertFalse(active_user.borrowBook(book));
     }
 
+    @Test
+    @DisplayName("Due date is 14 days from current date")
+    void RESP_13_test_01(){
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        LocalDate due_date = LocalDate.now().plusDays(14);
+        active_user.borrowBook(book);
 
+        //Test
+        assertEquals(due_date,book.getDueDate());
+    }
 
 
 
