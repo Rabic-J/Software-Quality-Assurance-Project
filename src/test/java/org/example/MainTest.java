@@ -193,6 +193,24 @@ public class MainTest {
         assertFalse(active_user.borrowBook(book2));
     }
 
+    @Test
+    @DisplayName("Borrowing denied if borrower has 3 books")
+    void RESP_12_test_01(){
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        Book book1 = catalogue.getBook(1);
+        Book book2 = catalogue.getBook(2);
+        Book book3 = catalogue.getBook(3);
+        active_user.borrowed_books.add(book1);
+        active_user.borrowed_books.add(book2);
+        active_user.borrowed_books.add(book3);
+
+        //Test
+        assertFalse(active_user.borrowBook(book));
+    }
+
 
 
 
