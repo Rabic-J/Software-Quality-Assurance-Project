@@ -53,7 +53,7 @@ public class User {
         return this.borrowed_books.contains(book);
     }
     public boolean userHasHold(Book book){
-        return false;
+        return this.holds.contains(book);
     }
 }
 
