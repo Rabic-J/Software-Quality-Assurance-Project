@@ -34,13 +34,8 @@ public class Book {
 
     public void addHold(User user){ hold_queue.add(user); }
 
-    public Boolean checkOut(User user){
-        if(this.status.equals("Available")){
+    public void checkOut(User user){
             this.borrower=user;
             this.status = "Checked Out";
-            return true;
-        }
-        return false;
-
     }
 }
