@@ -41,5 +41,12 @@ public class User {
         }
         return false;
     }
+    public boolean borrowBook(Book book){
+        if(borrowed_books.size()<book_limit && book.checkOut(this)){
+            borrowed_books.add(book);
+            return true;
+        }
+        return false;
+    }
 }
 

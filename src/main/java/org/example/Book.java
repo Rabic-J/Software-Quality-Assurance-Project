@@ -1,5 +1,7 @@
 package org.example;
 
+import jdk.jshell.Snippet;
+
 import java.util.ArrayList;
 
 public class Book {
@@ -14,9 +16,9 @@ public class Book {
         this.title = title;
         this.author = author;
         this.status = status;
-        borrower = null;
-        due_date = null;
-        hold_queue = new ArrayList<User>();
+        this.borrower = null;
+        this.due_date = null;
+        this.hold_queue = new ArrayList<User>();
     }
     public String getTitle(){
         return title;
@@ -27,8 +29,13 @@ public class Book {
     }
 
     public String getStatus() { return status; }
+
     public String getDueDate() { return due_date; }
-    public void addHold(User user){
-        hold_queue.add(user);
+
+    public void addHold(User user){ hold_queue.add(user); }
+
+    public Boolean checkOut(User user){
+        return false;
+
     }
 }

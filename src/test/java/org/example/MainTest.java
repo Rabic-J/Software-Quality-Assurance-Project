@@ -176,6 +176,24 @@ public class MainTest {
         assertEquals("Selected: Great Gatsby by F. Scott FitzGerald",display);
     }
 
+    @Test
+    @DisplayName("Confirmation proceeds only if book is available")
+    void RESP_10_test_02(){
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+
+
+        //Test
+        String before = book.getStatus();
+        active_user.borrowBook(book);
+        String after = book.getStatus();
+
+        assertEquals("Available",before);
+        assertEquals("Checked Out",after);
+    }
+
 
 
 
