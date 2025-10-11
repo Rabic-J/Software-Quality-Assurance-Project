@@ -1,10 +1,15 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class LibrarySystem {
     Catalogue catalogue= new Catalogue();
     Users users = new Users();
     User active_user = null;
+    Boolean power_on;
 
+    //Modify System variables
     LibrarySystem(){
         catalogue.addBook(new Book("Great Gatsby", "F. Scott FitzGerald","Available"));
         catalogue.addBook(new Book("To Kill a Mockingbird", "Harper Lee","Available"));
@@ -30,6 +35,8 @@ public class LibrarySystem {
         users.addUser(new User("Myla","1234567"));
         users.addUser(new User("Sherma","1234567"));
         users.addUser(new User("Shakra","1234567"));
+
+        power_on = true;
     }
 
     public Boolean authenticateUser(String username, String password){
@@ -38,20 +45,17 @@ public class LibrarySystem {
 
     }
 
-    public String notifyUserOfAvailableHolds(){
-        for (int i = 0; i < active_user.holds.size(); i++) {
-            Book hold = active_user.holds.get(i);
-            User next_user_in_line = hold.hold_queue.getFirst();
-            if (hold.getStatus().equals("Available") && next_user_in_line == active_user){
-                return String.format("NOTICE: %s is now available\n",hold.getTitle());
-            }
-        }
-        return "";
+    public void powerOff(){
+        power_on = false;
     }
+    //Display some text
+    public void display(String s){
+        System.out.println("-----------------------------------------------------------------------------------");
+        System.out.println(s);
+    }
+    public String loginHeader(String s){ return "Library System - Login"; }
 
-    public String mainMenu(){
-        return "Library System - Main Menu\n    0 - Borrow a book\n    1 - Return a book\n    3 - Logout";
-    }
+    public String mainMenu(){ return "Library System - Main Menu\n    0 - Borrow a book\n    1 - Return a book\n    3 - Logout\n    4 - Power Off"; }
 
     public String borrowBookMenu(){
         StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrowBookCount());
@@ -67,20 +71,147 @@ public class LibrarySystem {
     public String borrowBookCount(){
         return "Borrowed book count: " + active_user.getBorrowedBookSize()+"\n";
     }
-    public String selectedBookConfirmation(Book book){
-        return String.format("Selected: %s by %s",book.getTitle(),book.getAuthor());
+
+    //Conformation messages
+    public String conformationOfSelectedBook(Book book){
+        return String.format("Confirmation: Selected %s by %s",book.getTitle(),book.getAuthor());
     }
 
-    public String holdOffer(Book book){
+    public String conformationOfHoldOffer(Book book){
         return String.format("Confirmation: \"%s\" is unavailable, would you like to place on hold?",book.getTitle());
     }
 
-    public String possessionNotification(){
+    //Notifications messages
+    public String notificationOfAvailableHolds(){
+        for (int i = 0; i < active_user.holds.size(); i++) {
+            Book hold = active_user.holds.get(i);
+            User next_user_in_line = hold.hold_queue.getFirst();
+            if (hold.getStatus().equals("Available") && next_user_in_line == active_user){
+                return String.format("NOTICE: %s is now available\n",hold.getTitle());
+            }
+        }
+        return "";
+    }
+
+    public String notificationOfBookPossession(){
         return "Notification: You already have this book checked out";
     }
 
-    public String alreadyOnHoldNotification(){
+    public String notificationOfBookHold(){
         return "Notification: You already have this book on hold";
+    }
+
+    public String notificationOfFailedLogin(){ return "Notification: User not found, try again";}
+
+    //Run the system
+    public void runLogin(){
+        Scanner scanner = new Scanner(System.in);
+        while(power_on){
+            ArrayList<String> login = inputLogin();
+            if(authenticateUser(login.getFirst(), login.getLast())) {
+                runMainMenu();
+            } else {
+                display(notificationOfFailedLogin());
+            }
+        }
+
+
+    }
+
+    public void runMainMenu(){
+        while(true){
+            display(mainMenu());
+            int index = inputIndex(3);
+            if(index == 0){
+                runBorrowBookMenu();
+            }else if(index==1){
+                runReturnBookMenu();
+            }else if(index==2){
+                runLogout();
+            }else{
+                powerOff();
+                break;
+            }
+        }
+    }
+
+    public void runBorrowBookMenu(){
+        while(true){
+            display(borrowBookMenu());
+            int index = inputIndex(catalogue.getCatalogueSize()-1);
+            Book book = catalogue.getBook(index);
+            display(conformationOfSelectedBook(book));
+            boolean bool = inputYesNo();
+            if(bool){
+                if(active_user.borrowBook(book)) break;
+                else{
+                    if(active_user.userHasBook(book)) display(notificationOfBookPossession());
+                    else if (active_user.userHasHold(book)) display(notificationOfBookHold());
+                    else{
+                        display(conformationOfHoldOffer(book));
+                        bool = inputYesNo();
+                        if(bool) active_user.placeHold(book);
+                    }
+                }
+            }
+        }
+
+    }
+
+    public void runReturnBookMenu(){
+        System.out.println("runReturnBookMenu: nothing yet");
+    }
+
+    public void runLogout(){
+        System.out.println("runLogout: nothing yet");
+    }
+
+
+    //Input of some form from user
+    public ArrayList<String> inputLogin(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Username: ");
+        String username = scanner.nextLine();
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+
+        ArrayList<String> login = new ArrayList<>();
+        login.add(username);
+        login.add(password);
+
+        return login;
+    }
+
+    public boolean inputYesNo(){
+        Scanner scanner = new Scanner(System.in);
+        while(true) {
+            System.out.print("Input (y/n): ");
+            String input = scanner.nextLine().trim().toLowerCase();
+
+            if (input.equals("y")) return true;
+            else if (input.equals("n")) return false;
+        }
+    }
+
+    public int inputIndex(int range){
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.print("Input (0 - " + range + "): ");
+            if (scanner.hasNextInt()) {
+                int input = scanner.nextInt();
+                if (input >= 0 && input <= range) {
+                    return input;
+                }
+            } else {
+                scanner.next(); // Clear invalid input
+            }
+        }
+    }
+
+    public void inputAnything(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Input (anything): ");
+        String input = scanner.nextLine();
     }
 
 }

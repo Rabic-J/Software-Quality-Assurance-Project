@@ -19,6 +19,7 @@ public class Book {
         this.due_date = "--------";
         this.hold_queue = new ArrayList<User>();
     }
+    //Return book data
     public String getTitle(){
         return title;
     }
@@ -31,6 +32,7 @@ public class Book {
 
     public String getDueDate() { return due_date; }
 
+    //Book action
     public void addHold(User user){ hold_queue.add(user); }
 
     public void checkOut(User user){

@@ -112,7 +112,7 @@ public class MainTest {
         system.authenticateUser("Myla","1234567");
         Book test_book = system.catalogue.getBook(0);
         system.active_user.placeHold(test_book);
-        String display = system.notifyUserOfAvailableHolds();
+        String display = system.notificationOfAvailableHolds();
 
         //Test
         boolean valid = !display.isEmpty();
@@ -170,11 +170,11 @@ public class MainTest {
         //Setup
         system.authenticateUser("Myla", "1234567");
         Book book = catalogue.getBook(0);
-        String display = system.selectedBookConfirmation(book);
+        String display = system.conformationOfSelectedBook(book);
 
         //Test
         System.out.print(display);
-        assertEquals("Selected: Great Gatsby by F. Scott FitzGerald",display);
+        assertEquals("Confirmation: Selected Great Gatsby by F. Scott FitzGerald",display);
     }
 
     @Test
@@ -235,7 +235,7 @@ public class MainTest {
         Book book = catalogue.getBook(0);
 
         //Test
-        assertEquals("Confirmation: \"Great Gatsby\" is unavailable, would you like to place on hold?", system.holdOffer(book));
+        assertEquals("Confirmation: \"Great Gatsby\" is unavailable, would you like to place on hold?", system.conformationOfHoldOffer(book));
     }
 
     @Test
@@ -247,7 +247,7 @@ public class MainTest {
         Book book = catalogue.getBook(0);
 
         //Test
-        assertEquals("Notification: You already have this book checked out", system.possessionNotification());
+        assertEquals("Notification: You already have this book checked out", system.notificationOfBookPossession());
     }
 
     @Test
@@ -255,7 +255,7 @@ public class MainTest {
     void RESP_14_test_03(){
 
         //Test
-        assertEquals("Notification: You already have this book on hold", system.alreadyOnHoldNotification());
+        assertEquals("Notification: You already have this book on hold", system.notificationOfBookHold());
     }
 
     @Test
@@ -288,7 +288,18 @@ public class MainTest {
 //  UC-03 – Return Book
 ///////////////////////////////////////////////////////////////////*/
 
+    @Test
+    @DisplayName("Display borrowed books, only currently borrowed books are shown")
+    void RESP_16_test_01(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        active_user.holds.add(book);
 
+        //Test
+        assertTrue(active_user.userHasHold(book));
+    }
 
 
 

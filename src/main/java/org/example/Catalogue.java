@@ -9,15 +9,17 @@ public class Catalogue {
         catalogue = new ArrayList<Book>();
     }
 
-    public void addBook(Book book){
-        catalogue.add(book);
-    }
-
+    //return catalogue data
     public int getCatalogueSize(){
         return catalogue.size();
     }
 
     Book getBook(int index){
         return catalogue.get(index);
+    }
+
+    //Catalogue action
+    public void addBook(Book book){
+        catalogue.add(book);
     }
 }

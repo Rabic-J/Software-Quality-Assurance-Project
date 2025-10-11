@@ -17,6 +17,7 @@ public class User {
         this.holds = new ArrayList<Book>();
     }
 
+    //Return User Data
     public String getUserName() {
         return user_name;
     }
@@ -25,12 +26,13 @@ public class User {
         return password;
     }
 
-    public boolean validUser(){
-        return !user_name.isEmpty() && !password.isEmpty();
-    }
-
     public int getBorrowedBookSize(){
         return borrowed_books.size();
+    }
+
+    //User action
+    public boolean validUser(){
+        return !user_name.isEmpty() && !password.isEmpty();
     }
 
     public boolean placeHold(Book book){
@@ -41,6 +43,7 @@ public class User {
         }
         return false;
     }
+
     public boolean borrowBook(Book book){
         if(borrowed_books.size()<book_limit && book.getStatus().equals("Available")){
             book.checkOut(this);
@@ -49,11 +52,14 @@ public class User {
         }
         return false;
     }
+
+    //User Data check
     public boolean userHasBook(Book book){
         return this.borrowed_books.contains(book);
     }
+
     public boolean userHasHold(Book book){
-        return false;
+        return this.holds.contains(book);
     }
 }
 
