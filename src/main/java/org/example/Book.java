@@ -26,9 +26,8 @@ public class Book {
         return author;
     }
 
-    public String getStatus() {
-        return status;
-    }
+    public String getStatus() { return status; }
+    public String getDueDate() { return due_date; }
     public void addHold(User user){
         hold_queue.add(user);
     }

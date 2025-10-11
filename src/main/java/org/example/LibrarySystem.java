@@ -51,11 +51,15 @@ public class LibrarySystem {
 
     public String main_menu(){
         return """
-                Library System
+                Library System - Main Menu
                     0 - Borrow a book
                     1 - Return a book
                     3 - Logout
                 """;
+    }
+
+    public String borrow_book_menu(){
+        return "";
     }
 
     public String borrow_book_count(){

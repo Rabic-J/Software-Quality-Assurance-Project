@@ -150,7 +150,18 @@ public class MainTest {
         assertTrue(valid);
     }
 
+    @Test
+    @DisplayName("Display full book collection with status and due dates")
+    void RESP_09_test_01(){
+        //Setup
+        system.authenticate_user("Myla", "1234567");
+        String display = system.borrow_book_menu();
 
+        //Test
+        boolean valid = !display.isEmpty();
+        System.out.print(display);
+        assertTrue(valid);
+    }
 
 
 
@@ -159,8 +170,6 @@ public class MainTest {
     @Test
     @DisplayName("")
     void RESP_0X_test_0X(){
-        LibrarySystem system = new LibrarySystem();
-        Users users = system.users;
 
         assertTrue(true);
     }
