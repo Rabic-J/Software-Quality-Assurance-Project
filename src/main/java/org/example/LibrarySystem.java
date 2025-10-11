@@ -59,7 +59,14 @@ public class LibrarySystem {
     }
 
     public String borrow_book_menu(){
-        return "";
+        StringBuilder display = new StringBuilder("Library System - Borrow Book Menu | " + borrow_book_count() + "\n");
+        display.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s\n", "Index", "Title", "Author", "Status", "Due Date"));
+        for (int i = 0; i < catalogue.getCatalogueSize(); i++) {
+            Book b = catalogue.getBook(i);
+            display.append(String.format("  %5d - %-30.30s  %-20.20s  %-9s  %8s\n", i, b.getTitle(), b.getAuthor(), b.getStatus(), b.getDueDate()));
+        }
+
+        return display.toString();
     }
 
     public String borrow_book_count(){
