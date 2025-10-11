@@ -69,6 +69,6 @@ public class LibrarySystem {
     }
 
     public String check_out_confirmation(Book book){
-        return "";
+        return String.format("Check out: %s by %s",book.getTitle(),book.getAuthor());
     }
 }
