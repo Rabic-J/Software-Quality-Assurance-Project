@@ -297,7 +297,7 @@ public class MainTest {
         Book book = catalogue.getBook(0);
         active_user.holds.add(book);
 
-        //Test
+        //Testw
         assertTrue(active_user.userHasHold(book));
     }
 
