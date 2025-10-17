@@ -411,7 +411,38 @@ public class MainTest {
         assertEquals("Available", catalogue.getBook(0).getStatus());
     }
 
+    @Test
+    @DisplayName("A-TEST-02: \"Initialization and Authentication with Error Handling\"")
+    void A_TEST_02(){
+        //set up
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream outputStreamCaptor = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStreamCaptor));
+        boolean valid = outputStreamCaptor.toString().trim().contains("Library System - Main Menu");
 
+
+        //System starts with 20 books
+        int size = catalogue.getCatalogueSize();
+        assertEquals(20, size);
+
+        //and 3 borrower accounts
+        size = users.getUsersListSize();
+        assertEquals(3, size);
+
+        //valid login succeeds and displays menu options and logouts
+        Scanner scanner = new Scanner("Myla\n1234567\n2\ny");
+        system.runLogin(scanner);
+        assertTrue(outputStreamCaptor.toString().trim().contains(system.mainMenu()));
+
+        //Another user enters invalid credentials, rejected with error message and retry prompt
+        scanner = new Scanner("Thomas\n545hdf\nj");
+        system.runLogin(scanner);
+        assertTrue(outputStreamCaptor.toString().trim().contains(system.notificationOfFailedLogin()));
+
+        System.setOut(originalOut);
+        System.out.print(outputStreamCaptor.toString());
+
+    }
 
 
 }
