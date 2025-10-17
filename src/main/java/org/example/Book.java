@@ -33,6 +33,7 @@ public class Book {
 
     public String getDueDate() { return due_date; }
 
+
     //Book action
     public void addHold(User user){ hold_queue.add(user); }
 
@@ -41,6 +42,7 @@ public class Book {
             this.status = "Checked Out";
             this.due_date = LocalDate.now().plusDays(14).toString();
     }
+
     public void checkIn(User user){
         if(this.hold_queue.isEmpty()) this.status = "Available";
         else this.status = "On Hold";

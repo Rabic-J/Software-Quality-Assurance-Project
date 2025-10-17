@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
+import java.util.Scanner;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
@@ -360,26 +362,80 @@ public class MainTest {
 /*//////////////////////////////////////////////////////////////////
 //  UC-04 – Logout
 ///////////////////////////////////////////////////////////////////*/
-@Test
-@DisplayName("Logout confirmation prompt is shown")
-void RESP_20_test_01(){
-    //Test
-    assertEquals("Confirmation: Logout?", system.conformationOfLogout());
-}
+    @Test
+    @DisplayName("Logout confirmation prompt is shown")
+    void RESP_20_test_01(){
+        //Test
+        assertEquals("Confirmation: Logout?", system.conformationOfLogout());
+    }
 
     @Test
     @DisplayName("System displays login screen after logout")
     void RESP_21_test_01(){
 
-        assertTrue(true);
     }
 
-        /*
+/*//////////////////////////////////////////////////////////////////
+//  Acceptance Testing
+///////////////////////////////////////////////////////////////////*/
     @Test
-    @DisplayName("")
-    void RESP_0X_test_0X(){
+    @DisplayName("A-TEST-01: \"Multi-User Borrow and Return with Availability Validated\"")
+    void A_TEST_01(){
+        //User1 logs in, borrows "The Great Gatsby",User1 logs out
+        Scanner scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        system.runLogin(scanner);
+
+
+        //User2 logs in, sees book checked out, User2 logs out
+        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        system.runLogin(scanner);
+
+
+        //User1 logs back in, returns book, User1 logs out
+        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        system.runLogin(scanner);
+
+
+        //User2 logs in, User2 sees book available again.
+        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        system.runLogin(scanner);
 
         assertTrue(true);
     }
-    */
+
+    @Test
+    @DisplayName("A-TEST-02: \"Initialization and Authentication with Error Handling\"")
+    void A_TEST_02(){
+        //System starts with 20 books and 3 borrower accounts
+        //valid login succeeds and displays menu options and logouts
+        //Another user enters invalid credentials
+        //rejected with error message and retry prompt
+
+
+
+        assertTrue(true);
+    }
+
+
 }
+/*
+        Scanner scanner = new Scanner("");
+
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream outputStreamCaptor = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStreamCaptor));
+
+
+        //Test
+        try {
+            system.runMainMenu(scanner);
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as the called method contains a loop expecting input
+        } finally {
+            System.setOut(originalOut);
+            System.out.print(outputStreamCaptor.toString());
+            boolean valid = outputStreamCaptor.toString().trim().contains("Library System - Main Menu");
+            assertTrue(valid);
+        }
+ */

@@ -46,6 +46,7 @@ public class User {
         return getAvailableHolds().size();
     }
 
+
     //User action
     public boolean validUser(){
         return !user_name.isEmpty() && !password.isEmpty();
@@ -77,6 +78,7 @@ public class User {
         }
         return false;
     }
+
 
     //User Data check
     public boolean userHasBook(Book book){
