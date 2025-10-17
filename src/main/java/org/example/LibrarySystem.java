@@ -74,7 +74,14 @@ public class LibrarySystem {
     }
 
     public String returnBookMenu(){
-        return "";
+        StringBuilder display = new StringBuilder("Library System - Return Book Menu | " + borrowBookCount());
+        display.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s", "Index", "Title", "Author", "Status", "Due Date"));
+        for (int i = 0; i < active_user.getBorrowedBooksSize(); i++) {
+            Book b = active_user.getBorrowedBooks().get(i);
+            display.append(String.format("\n  %5d - %-30.30s  %-20.20s  %-9s  %8s", i, b.getTitle(), b.getAuthor(), b.getStatus(), b.getDueDate()));
+        }
+
+        return display.toString();
     }
     //Conformation messages
     public String conformationOfSelectedBook(Book book){
