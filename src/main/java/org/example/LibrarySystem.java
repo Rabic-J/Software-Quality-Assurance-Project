@@ -83,6 +83,7 @@ public class LibrarySystem {
 
         return display.toString();
     }
+
     //Conformation messages
     public String conformationOfSelectedBook(Book book){
         return String.format("Confirmation: Selected %s by %s",book.getTitle(),book.getAuthor());
@@ -104,15 +105,13 @@ public class LibrarySystem {
         return "";
     }
 
-    public String notificationOfBookPossession(){
-        return "Notification: You already have this book checked out";
-    }
+    public String notificationOfBookPossession(){ return "Notification: You already have this book checked out"; }
 
-    public String notificationOfBookHold(){
-        return "Notification: You already have this book on hold";
-    }
+    public String notificationOfBookHold(){ return "Notification: You already have this book on hold"; }
 
-    public String notificationOfFailedLogin(){ return "Notification: User not found, try again";}
+    public String notificationOfFailedLogin(){ return "Notification: User not found, try again"; }
+
+    public String notificationOfNoBookPossession(){ return ""; }
 
     //Run the system
     public void runLogin(Scanner scanner){
@@ -175,7 +174,10 @@ public class LibrarySystem {
     }
 
     public void runReturnBookMenu(Scanner scanner){
-            System.out.println("runReturnBookMenu: nothing yet");
+        if(active_user.getBorrowedBooksSize()==0) {
+            display(notificationOfBookPossession());
+            inputAnything(scanner);
+        }
     }
 
     public void runLogout(Scanner scanner){

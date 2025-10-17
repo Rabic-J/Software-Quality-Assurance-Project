@@ -359,6 +359,13 @@ public class MainTest {
         assertEquals("On Hold",book.status);
     }
 
+    @Test
+    @DisplayName("No books in possession notification correctly displayed")
+    void RESP_019_test_01(){
+
+        //Test
+        assertEquals("Notification: You have currently have no books checked out", system.notificationOfNoBookPossession());
+    }
     /*
     @Test
     @DisplayName("")
