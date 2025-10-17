@@ -94,7 +94,7 @@ public class LibrarySystem {
     }
 
     public String conformationOfLogout(){
-        return "";
+        return "Confirmation: Logout?";
     }
 
     //Notifications messages
