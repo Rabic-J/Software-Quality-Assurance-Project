@@ -316,11 +316,35 @@ public class MainTest {
         System.out.print(display);
         assertTrue(valid);
 
-
-
-
     }
 
+    @Test
+    @DisplayName("Book status changes to “Available” after return")
+    void RESP_017_test_01(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book1 = catalogue.getBook(1);
+        active_user.borrowBook(book1);
+
+        //Test
+        active_user.returnBook(book1);
+        assertEquals("Available",book1.status);
+    }
+
+    @Test
+    @DisplayName("Book removed from borrower’s account")
+    void RESP_017_test_02(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book1 = catalogue.getBook(1);
+        active_user.borrowBook(book1);
+
+        //Test
+        active_user.returnBook(book1);
+        assertEquals(0,active_user.getBorrowedBooksSize());
+    }
 
     /*
     @Test

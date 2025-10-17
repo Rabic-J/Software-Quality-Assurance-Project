@@ -19,6 +19,7 @@ public class Book {
         this.due_date = "--------";
         this.hold_queue = new ArrayList<User>();
     }
+
     //Return book data
     public String getTitle(){
         return title;
@@ -39,5 +40,9 @@ public class Book {
             this.borrower = user;
             this.status = "Checked Out";
             this.due_date = LocalDate.now().plusDays(14).toString();
+    }
+    public void checkIn(User user){
+        this.borrower = null;
+        this.due_date = "--------";
     }
 }

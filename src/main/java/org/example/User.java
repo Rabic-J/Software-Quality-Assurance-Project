@@ -55,6 +55,14 @@ public class User {
         return false;
     }
 
+    public boolean returnBook(Book book){
+        if(borrowed_books.contains(book)){
+            book.checkIn(this);
+            return true;
+        }
+        return false;
+    }
+
     //User Data check
     public boolean userHasBook(Book book){
         return this.borrowed_books.contains(book);
