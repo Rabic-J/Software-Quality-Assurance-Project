@@ -111,7 +111,7 @@ public class LibrarySystem {
 
     public String notificationOfFailedLogin(){ return "Notification: User not found, try again"; }
 
-    public String notificationOfNoBookPossession(){ return ""; }
+    public String notificationOfNoBookPossession(){ return "Notification: You have currently have no books checked out"; }
 
     //Run the system
     public void runLogin(Scanner scanner){
