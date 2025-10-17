@@ -62,11 +62,11 @@ public class LibrarySystem {
     public String loginHeader(){ return "Library System - Login"; }
 
     public String mainMenu(){
-        return "Library System - Main Menu\n    0 - Borrow a book\n    1 - Return a book\n    2 - Logout\n    3 - Power Off";
+        return String.format("Library System - Main Menu    | %s\n    0 - Borrow a book\n    1 - Return a book\n    2 - Logout\n    3 - Power Off",active_user.getUserName());
     }
 
     public String borrowBookMenu(){
-        StringBuilder menu = new StringBuilder("Library System - Borrow Book Menu | " + borrowBookCount());
+        StringBuilder menu = new StringBuilder(String.format("Library System - Borrow Book Menu    | %s   | %s ",active_user.getUserName(),borrowBookCount()));
         menu.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s", "Index", "Title", "Author", "Status", "Due Date"));
         for (int i = 0; i < catalogue.getCatalogueSize(); i++) {
             Book b = catalogue.getBook(i);
@@ -81,8 +81,7 @@ public class LibrarySystem {
     }
 
     public String returnBookMenu(){
-
-        StringBuilder menu = new StringBuilder("Library System - Return Book Menu | " + borrowBookCount());
+        StringBuilder menu = new StringBuilder(String.format("Library System - Return Book Menu    | %s   | %s ",active_user.getUserName(),borrowBookCount()));
         int i = 0;
         menu.append(String.format("  %5s   %-30.30s  %-20.20s  %-9s  %-8s", "Index", "Title", "Author", "Status", "Due Date"));
         for (Book book : active_user.getBorrowedBooks()) {

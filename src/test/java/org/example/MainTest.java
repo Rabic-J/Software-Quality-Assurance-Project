@@ -3,6 +3,9 @@ package org.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -381,50 +384,42 @@ public class MainTest {
     @Test
     @DisplayName("A-TEST-01: \"Multi-User Borrow and Return with Availability Validated\"")
     void A_TEST_01(){
+
+        assertEquals("Available", catalogue.getBook(0).getStatus());
+
         //User1 logs in, borrows "The Great Gatsby",User1 logs out
         Scanner scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
         system.runLogin(scanner);
+        assertEquals("Checked Out", catalogue.getBook(0).getStatus());
 
-
+        System.out.println("\n");
         //User2 logs in, sees book checked out, User2 logs out
-        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        scanner = new Scanner("Sherma\n1234567\n0\n0\ny\nn\n2\ny");
         system.runLogin(scanner);
+        assertEquals("Checked Out", catalogue.getBook(0).getStatus());
 
-
+        System.out.println("\n");
         //User1 logs back in, returns book, User1 logs out
-        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        scanner = new Scanner("Myla\n1234567\n1\n0\ny\n\n2\ny");
         system.runLogin(scanner);
+        assertEquals("Available", catalogue.getBook(0).getStatus());
 
-
+        System.out.println("\n");
         //User2 logs in, User2 sees book available again.
-        scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
+        scanner = new Scanner("Sherma\n1234567\n0\n0\nn\n2\ny");
         system.runLogin(scanner);
-
-        assertTrue(true);
+        assertEquals("Available", catalogue.getBook(0).getStatus());
     }
 
-    @Test
-    @DisplayName("A-TEST-02: \"Initialization and Authentication with Error Handling\"")
-    void A_TEST_02(){
-        //System starts with 20 books and 3 borrower accounts
-        //valid login succeeds and displays menu options and logouts
-        //Another user enters invalid credentials
-        //rejected with error message and retry prompt
 
-
-
-        assertTrue(true);
-    }
 
 
 }
 /*
         Scanner scanner = new Scanner("");
-
         PrintStream originalOut = System.out;
         ByteArrayOutputStream outputStreamCaptor = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStreamCaptor));
-
 
         //Test
         try {
