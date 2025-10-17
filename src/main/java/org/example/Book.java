@@ -42,8 +42,9 @@ public class Book {
             this.due_date = LocalDate.now().plusDays(14).toString();
     }
     public void checkIn(User user){
+        if(this.hold_queue.isEmpty()) this.status = "Available";
+        else this.status = "On Hold";
         this.borrower = null;
-        this.status = "Available";
         this.due_date = "--------";
     }
 }
