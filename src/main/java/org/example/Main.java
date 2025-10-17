@@ -7,6 +7,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         LibrarySystem system = new LibrarySystem();
-        system.runLogin();
+        Scanner scanner = new Scanner(System.in);
+        system.runLogin(scanner);
     }
 }

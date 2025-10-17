@@ -26,7 +26,9 @@ public class User {
         return password;
     }
 
-    public int getBorrowedBookSize(){
+    public ArrayList<Book> getBorrowedBooks() { return borrowed_books; }
+
+    public int getBorrowedBooksSize(){
         return borrowed_books.size();
     }
 

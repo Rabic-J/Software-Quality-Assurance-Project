@@ -3,7 +3,15 @@ package org.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.time.LocalDate;
+
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -90,7 +98,7 @@ public class MainTest {
 
         //Test
         for (int i = 0; i < size; i++) {
-            if(users.getUser(i).getBorrowedBookSize()!=0){
+            if(users.getUser(i).getBorrowedBooksSize()!=0){
                 valid = false;
                 break;
             }
@@ -289,18 +297,29 @@ public class MainTest {
 ///////////////////////////////////////////////////////////////////*/
 
     @Test
-    @DisplayName("Display borrowed books, only currently borrowed books are shown")
-    void RESP_16_test_01(){
+    @DisplayName("Display return books menu, with borrowed books")
+    void RESP_16_test_01() {
         //Setup
         system.authenticateUser("Myla", "1234567");
         User active_user = system.active_user;
-        Book book = catalogue.getBook(0);
-        active_user.holds.add(book);
+        Book book1 = catalogue.getBook(1);
+        Book book2 = catalogue.getBook(2);
+        Book book3 = catalogue.getBook(3);
+        active_user.borrowed_books.add(book1);
+        active_user.borrowed_books.add(book2);
+        active_user.borrowed_books.add(book3);
 
-        //Testw
-        assertTrue(active_user.userHasHold(book));
+        String display = system.returnBookMenu();
+
+        //Test
+        boolean valid = !display.isEmpty();
+        System.out.print(display);
+        assertTrue(valid);
+
+
+
+
     }
-
 
 
     /*
