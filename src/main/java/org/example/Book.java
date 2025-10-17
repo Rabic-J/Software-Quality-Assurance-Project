@@ -43,6 +43,7 @@ public class Book {
     }
     public void checkIn(User user){
         this.borrower = null;
+        this.status = "Available";
         this.due_date = "--------";
     }
 }

@@ -58,6 +58,7 @@ public class User {
     public boolean returnBook(Book book){
         if(borrowed_books.contains(book)){
             book.checkIn(this);
+            borrowed_books.remove(book);
             return true;
         }
         return false;
