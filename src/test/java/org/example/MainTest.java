@@ -346,6 +346,20 @@ public class MainTest {
         assertEquals(0,active_user.getBorrowedBooksSize());
     }
 
+    @Test
+    @DisplayName("Book status changes to “On Hold” if hold exists")
+    void RESP_18_test_01(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book1 = catalogue.getBook(1);
+        active_user.borrowBook(book1);
+
+        //Test
+        active_user.returnBook(book1);
+        assertEquals("On hold",book1.status);
+    }
+
     /*
     @Test
     @DisplayName("")
