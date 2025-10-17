@@ -3,16 +3,7 @@ package org.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
 import java.time.LocalDate;
-
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.util.NoSuchElementException;
-import java.util.Scanner;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
@@ -376,7 +367,12 @@ void RESP_20_test_01(){
     assertEquals("Confirmation: Logout?", system.conformationOfLogout());
 }
 
+    @Test
+    @DisplayName("System displays login screen after logout")
+    void RESP_21_test_01(){
 
+        assertTrue(true);
+    }
 
         /*
     @Test

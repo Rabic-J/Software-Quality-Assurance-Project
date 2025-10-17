@@ -32,6 +32,20 @@ public class User {
         return borrowed_books.size();
     }
 
+    public ArrayList<Book> getAvailableHolds(){
+        ArrayList<Book> available_holds = new ArrayList<Book>();
+        for (Book book : holds) {
+            if (book.hold_queue.getFirst() == this) {
+                available_holds.add(book);
+            }
+        }
+        return available_holds;
+    }
+
+    public int getAvailableHoldsSize(){
+        return getAvailableHolds().size();
+    }
+
     //User action
     public boolean validUser(){
         return !user_name.isEmpty() && !password.isEmpty();
@@ -72,5 +86,6 @@ public class User {
     public boolean userHasHold(Book book){
         return this.holds.contains(book);
     }
+
 }
 
