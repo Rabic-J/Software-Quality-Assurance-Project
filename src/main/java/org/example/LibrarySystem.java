@@ -93,6 +93,10 @@ public class LibrarySystem {
         return String.format("Confirmation: \"%s\" is unavailable, would you like to place on hold?",book.getTitle());
     }
 
+    public String conformationOfLogout(){
+        return "";
+    }
+
     //Notifications messages
     public String notificationOfAvailableHolds(){
         for (int i = 0; i < active_user.holds.size(); i++) {

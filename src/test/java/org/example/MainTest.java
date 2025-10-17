@@ -361,12 +361,24 @@ public class MainTest {
 
     @Test
     @DisplayName("No books in possession notification correctly displayed")
-    void RESP_019_test_01(){
-
+    void RESP_19_test_01(){
         //Test
         assertEquals("Notification: You have currently have no books checked out", system.notificationOfNoBookPossession());
     }
-    /*
+
+/*//////////////////////////////////////////////////////////////////
+//  UC-04 – Logout
+///////////////////////////////////////////////////////////////////*/
+@Test
+@DisplayName("Logout confirmation prompt is shown")
+void RESP_20_test_01(){
+    //Test
+    assertEquals("Confirmation: Logout?", system.conformationOfLogout());
+}
+
+
+
+        /*
     @Test
     @DisplayName("")
     void RESP_0X_test_0X(){
@@ -374,10 +386,4 @@ public class MainTest {
         assertTrue(true);
     }
     */
-
-/*//////////////////////////////////////////////////////////////////
-//  UC-04 – Logout
-///////////////////////////////////////////////////////////////////*/
-
-
 }
