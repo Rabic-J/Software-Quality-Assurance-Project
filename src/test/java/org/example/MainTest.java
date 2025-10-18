@@ -133,8 +133,7 @@ public class MainTest {
         String display = system.mainMenu();
 
         //Test
-        boolean valid = !display.isEmpty();
-
+        boolean valid = display.contains("Library System - Main Menu\n    0 - Borrow a book\n    1 - Return a book\n    2 - Logout\n    3 - Power Off");
         assertTrue(valid);
     }
 
@@ -147,10 +146,11 @@ public class MainTest {
     void RESP_08_test_01() {
         //Setup
         system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
         String display = system.borrowBookCount();
 
         //Test
-        boolean valid = !display.isEmpty();
+        boolean valid = display.contains(Integer.toString(active_user.getBorrowedBooksSize()));
         assertTrue(valid);
     }
 
@@ -162,7 +162,8 @@ public class MainTest {
         String display = system.borrowBookMenu();
 
         //Test
-        boolean valid = !display.isEmpty();
+        boolean valid = display.contains("0 - Great Gatsby                    F. Scott FitzGerald   Available  --------")&&
+                        display.contains("19 - The Da Vinci Code               Dan Brown             Available  --------");
         assertTrue(valid);
     }
 
