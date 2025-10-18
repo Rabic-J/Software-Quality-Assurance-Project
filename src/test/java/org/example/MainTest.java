@@ -179,6 +179,22 @@ public class MainTest {
     }
 
     @Test
+    @DisplayName("System provides borrowing confirmation with due date")
+    void RESP_10_test_02(){
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        User active_user = system.active_user;
+        Book book = catalogue.getBook(0);
+        active_user.borrowBook(book);
+        String display = system.notificationOfBookCheckOut(book);
+        String due_date = LocalDate.now().plusDays(14).toString();
+
+        //Test
+        assertEquals("Notification: You have checked out \"Great Gatsby\" due date: "+due_date,display);
+    }
+
+
+    @Test
     @DisplayName("System prevents borrowing if book is checked out or on hold")
     void RESP_11_test_01(){
         //Setup

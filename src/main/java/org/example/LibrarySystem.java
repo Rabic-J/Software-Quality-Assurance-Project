@@ -120,6 +120,8 @@ public class LibrarySystem {
         return notification.toString();
     }
 
+    public String notificationOfBookCheckOut(Book book){ return ""; }
+
     public String notificationOfBookPossession(){ return "Notification: You already have this book checked out"; }
 
     public String notificationOfBookHold(){ return "Notification: You already have this book on hold"; }
@@ -176,6 +178,8 @@ public class LibrarySystem {
         boolean borrowing = inputYesNo(scanner);
         if(borrowing){
             if(active_user.borrowBook(book)){
+                display(notificationOfBookCheckOut(book));
+                inputAnything(scanner);
                 return;
             }
             else{
