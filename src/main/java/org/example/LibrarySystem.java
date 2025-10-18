@@ -120,7 +120,7 @@ public class LibrarySystem {
         return notification.toString();
     }
 
-    public String notificationOfBookCheckOut(Book book){ return ""; }
+    public String notificationOfBookCheckOut(Book book){ return String.format("Notification: You have checked out \"%s\" due date: %s",book.getTitle(),book.getDueDate()); }
 
     public String notificationOfBookPossession(){ return "Notification: You already have this book checked out"; }
 
