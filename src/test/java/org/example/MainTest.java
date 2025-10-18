@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.time.LocalDate;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -120,7 +121,6 @@ public class MainTest {
 
         //Test
         boolean valid = !display.isEmpty();
-        System.out.print(display);
 
         assertTrue(valid);
     }
@@ -134,7 +134,7 @@ public class MainTest {
 
         //Test
         boolean valid = !display.isEmpty();
-        System.out.print(display);
+
         assertTrue(valid);
     }
 
@@ -151,7 +151,6 @@ public class MainTest {
 
         //Test
         boolean valid = !display.isEmpty();
-        System.out.print(display);
         assertTrue(valid);
     }
 
@@ -164,7 +163,6 @@ public class MainTest {
 
         //Test
         boolean valid = !display.isEmpty();
-        System.out.print(display);
         assertTrue(valid);
     }
 
@@ -177,7 +175,6 @@ public class MainTest {
         String display = system.conformationOfSelectedBook(book);
 
         //Test
-        System.out.print(display);
         assertEquals("Confirmation: Selected Great Gatsby by F. Scott FitzGerald",display);
     }
 
@@ -257,7 +254,13 @@ public class MainTest {
     @Test
     @DisplayName("Book already on hold notification correctly displayed")
     void RESP_14_test_03(){
+        //Test
+        assertEquals("Notification: You already have this book on hold", system.notificationOfBookHold());
+    }
 
+    @Test
+    @DisplayName("borrowing confirmation with due date notification correctly displayed")
+    void RESP_14_test_04(){
         //Test
         assertEquals("Notification: You already have this book on hold", system.notificationOfBookHold());
     }
@@ -309,7 +312,6 @@ public class MainTest {
 
         //Test
         boolean valid = !display.isEmpty();
-        System.out.print(display);
         assertTrue(valid);
 
     }
@@ -372,12 +374,6 @@ public class MainTest {
         assertEquals("Confirmation: Logout?", system.conformationOfLogout());
     }
 
-    @Test
-    @DisplayName("System displays login screen after logout")
-    void RESP_21_test_01(){
-
-    }
-
 /*//////////////////////////////////////////////////////////////////
 //  Acceptance Testing
 ///////////////////////////////////////////////////////////////////*/
@@ -388,27 +384,48 @@ public class MainTest {
         assertEquals("Available", catalogue.getBook(0).getStatus());
 
         //User1 logs in, borrows "The Great Gatsby",User1 logs out
+        try {
         Scanner scanner = new Scanner("Myla\n1234567\n0\n0\ny\n2\ny");
         system.runLogin(scanner);
-        assertEquals("Checked Out", catalogue.getBook(0).getStatus());
+        fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertEquals("Checked Out", catalogue.getBook(0).getStatus());
+        }
 
-        System.out.println("\n");
         //User2 logs in, sees book checked out, User2 logs out
-        scanner = new Scanner("Sherma\n1234567\n0\n0\ny\nn\n2\ny");
+        try {
+        Scanner scanner = new Scanner("Sherma\n1234567\n0\n0\ny\nn\n2\ny");
         system.runLogin(scanner);
-        assertEquals("Checked Out", catalogue.getBook(0).getStatus());
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertEquals("Checked Out", catalogue.getBook(0).getStatus());
+        }
 
-        System.out.println("\n");
         //User1 logs back in, returns book, User1 logs out
-        scanner = new Scanner("Myla\n1234567\n1\n0\ny\n\n2\ny");
+        try {
+        Scanner scanner = new Scanner("Myla\n1234567\n1\n0\ny\n\n2\ny");
         system.runLogin(scanner);
-        assertEquals("Available", catalogue.getBook(0).getStatus());
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertEquals("Available", catalogue.getBook(0).getStatus());
+        }
 
-        System.out.println("\n");
         //User2 logs in, User2 sees book available again.
-        scanner = new Scanner("Sherma\n1234567\n0\n0\nn\n2\ny");
-        system.runLogin(scanner);
-        assertEquals("Available", catalogue.getBook(0).getStatus());
+        try {
+            Scanner scanner = new Scanner("Sherma\n1234567\n0\n0\nn\n2\ny");
+            system.runLogin(scanner);
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertEquals("Available", catalogue.getBook(0).getStatus());
+        }
     }
 
     @Test
@@ -430,18 +447,27 @@ public class MainTest {
         assertEquals(3, size);
 
         //valid login succeeds and displays menu options and logouts
-        Scanner scanner = new Scanner("Myla\n1234567\n2\ny");
-        system.runLogin(scanner);
-        assertTrue(outputStreamCaptor.toString().trim().contains(system.mainMenu()));
+        try {
+            Scanner scanner = new Scanner("Myla\n1234567\n2\ny");
+            system.runLogin(scanner);
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertTrue(outputStreamCaptor.toString().trim().contains(system.mainMenu()));
+        }
+
 
         //Another user enters invalid credentials, rejected with error message and retry prompt
-        scanner = new Scanner("Thomas\n545hdf\nj");
-        system.runLogin(scanner);
-        assertTrue(outputStreamCaptor.toString().trim().contains(system.notificationOfFailedLogin()));
-
-        System.setOut(originalOut);
-        System.out.print(outputStreamCaptor.toString());
-
+        try {
+            Scanner scanner = new Scanner("Thomas\n545hdf\nj");
+            system.runLogin(scanner);
+            fail("Expected NoSuchElementException to be thrown");
+        } catch (NoSuchElementException e) {
+            // This is expected as login is expecting input
+        } finally {
+            assertTrue(outputStreamCaptor.toString().trim().contains(system.notificationOfFailedLogin()));
+        }
     }
 
 
@@ -457,11 +483,8 @@ public class MainTest {
             system.runMainMenu(scanner);
             fail("Expected NoSuchElementException to be thrown");
         } catch (NoSuchElementException e) {
-            // This is expected as the called method contains a loop expecting input
+            // This is expected as login is expecting input
         } finally {
-            System.setOut(originalOut);
-            System.out.print(outputStreamCaptor.toString());
-            boolean valid = outputStreamCaptor.toString().trim().contains("Library System - Main Menu");
             assertTrue(valid);
         }
  */

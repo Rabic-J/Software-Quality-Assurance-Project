@@ -131,17 +131,19 @@ public class LibrarySystem {
 
     //Run the system
     public void runLogin(Scanner scanner){
-        display(loginHeader());
-        ArrayList<String> login = inputLogin(scanner);
-        if(authenticateUser(login.getFirst(), login.getLast())) {
-            if(!active_user.getAvailableHolds().isEmpty()){
-                display(notificationOfAvailableHolds());
+        while(power_on){
+            display(loginHeader());
+            ArrayList<String> login = inputLogin(scanner);
+            if(authenticateUser(login.getFirst(), login.getLast())) {
+                if(!active_user.getAvailableHolds().isEmpty()){
+                    display(notificationOfAvailableHolds());
+                    inputAnything(scanner);
+                }
+                runMainMenu(scanner);
+            } else {
+                display(notificationOfFailedLogin());
                 inputAnything(scanner);
             }
-            runMainMenu(scanner);
-        } else {
-            display(notificationOfFailedLogin());
-            inputAnything(scanner);
         }
     }
 
@@ -207,10 +209,10 @@ public class LibrarySystem {
                 active_user.returnBook(book);
                 display(notificationOfBookReturn(book));
                 inputAnything(scanner);
-                return;
             }
         }else{
             display(notificationOfNoBookPossession());
+            inputAnything(scanner);
         }
     }
 
