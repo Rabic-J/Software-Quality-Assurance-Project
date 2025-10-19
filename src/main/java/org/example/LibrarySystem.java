@@ -115,7 +115,7 @@ public class LibrarySystem {
         StringBuilder notification = new StringBuilder();
         ArrayList<Book> available_holds = active_user.getAvailableHolds();
         for (Book book : available_holds) {
-            notification.append(String.format("Notification: %s is now available\n", book.getTitle()));
+            notification.append(String.format("Notification: %s is now available", book.getTitle()));
         }
         return notification.toString();
     }
@@ -181,8 +181,7 @@ public class LibrarySystem {
                 display(notificationOfBookCheckOut(book));
                 inputAnything(scanner);
                 return;
-            }
-            else{
+            }else{
                 if(active_user.userHasBook(book)) {
                     display(notificationOfBookPossession());
                     inputAnything(scanner);

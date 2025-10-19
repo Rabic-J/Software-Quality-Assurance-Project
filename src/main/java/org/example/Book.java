@@ -33,7 +33,7 @@ public class Book {
 
     public String getDueDate() { return due_date; }
 
-
+    public User getHoldQueueFirst(){ return hold_queue.getFirst(); }
     //Book action
     public void addHold(User user){ hold_queue.add(user); }
 

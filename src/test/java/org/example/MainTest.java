@@ -213,6 +213,25 @@ public class MainTest {
     }
 
     @Test
+    @DisplayName("allow borrowing if On Hold and first in hold queue")
+    void RESP_11_test_02() {
+        //Setup
+        system.authenticateUser("Myla", "1234567");
+        Book book = catalogue.getBook(0);
+        system.active_user.borrowBook(book);
+
+        system.authenticateUser("Sherma", "1234567");
+        system.active_user.placeHold(book);
+
+        system.authenticateUser("Myla", "1234567");
+        system.active_user.returnBook(book);
+
+        system.authenticateUser("Sherma", "1234567");
+        //Test
+        assertTrue(system.active_user.borrowBook(book));
+    }
+
+    @Test
     @DisplayName("Borrowing denied if borrower has 3 books")
     void RESP_12_test_01(){
         //Setup
