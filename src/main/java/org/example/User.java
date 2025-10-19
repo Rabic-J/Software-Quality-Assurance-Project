@@ -26,6 +26,8 @@ public class User {
         return password;
     }
 
+    public int getBookLimit(){ return book_limit;}
+
     public ArrayList<Book> getBorrowedBooks() { return borrowed_books; }
 
     public int getBorrowedBooksSize(){

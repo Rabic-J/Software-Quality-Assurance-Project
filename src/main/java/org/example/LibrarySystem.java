@@ -126,6 +126,8 @@ public class LibrarySystem {
 
     public String notificationOfBookHold(){ return "Notification: You already have this book on hold"; }
 
+    public String notificationOfMaxBooks(){ return "Notification: You already reach the limit of the number of book allowed borrowed"; }
+
     public String notificationOfNoBookPossession(){ return "Notification: You have currently have no books checked out"; }
 
     public String notificationOfBookReturn(Book book){ return String.format("Notification: You have returned \"%s\"",book.getTitle()); }
@@ -188,6 +190,10 @@ public class LibrarySystem {
                 }
                 else if (active_user.userHasHold(book)){
                     display(notificationOfBookHold());
+                    inputAnything(scanner);
+                }
+                else if (active_user.getBorrowedBooksSize()>= active_user.getBookLimit()){
+                    display(notificationOfMaxBooks());
                     inputAnything(scanner);
                 }
                 else{
