@@ -199,17 +199,23 @@ public class MainTest {
     @DisplayName("System prevents borrowing if book is checked out or on hold")
     void RESP_11_test_01(){
         //Setup
-        system.authenticateUser("Myla", "1234567");
-        User active_user = system.active_user;
         Book book1 = catalogue.getBook(0);
         Book book2 = catalogue.getBook(1);
-        book1.status = "Checked Out";
-        book2.status = "On Hold";
 
+        system.authenticateUser("Myla", "1234567");
+        system.active_user.borrowBook(book1);
+        system.active_user.borrowBook(book2);
 
+        system.authenticateUser("Sherma", "1234567");
+        system.active_user.placeHold(book2);
+
+        system.authenticateUser("Myla", "1234567");
+        system.active_user.returnBook(book2);
+
+        system.authenticateUser("Shakra", "1234567");
         //Test
-        assertFalse(active_user.borrowBook(book1));
-        assertFalse(active_user.borrowBook(book2));
+        assertFalse(system.active_user.borrowBook(book1));
+        assertFalse(system.active_user.borrowBook(book2));
     }
 
     @Test
