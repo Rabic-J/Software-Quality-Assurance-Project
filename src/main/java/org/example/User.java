@@ -55,12 +55,9 @@ public class User {
     }
 
     public boolean placeHold(Book book){
-        if(borrowed_books.size()<book_limit){
-            book.addHold(this);
-            holds.add(book);
-            return true;
-        }
-        return false;
+        book.addHold(this);
+        holds.add(book);
+        return true;
     }
 
     public boolean borrowBook(Book book){

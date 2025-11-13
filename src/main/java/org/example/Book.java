@@ -33,7 +33,12 @@ public class Book {
 
     public String getDueDate() { return due_date; }
 
+    public ArrayList<User> getHold_queue() { return hold_queue; }
+
     public User getHoldQueueFirst(){ return hold_queue.getFirst(); }
+
+
+
     //Book action
     public void addHold(User user){ hold_queue.add(user); }
 
@@ -41,6 +46,10 @@ public class Book {
             this.borrower = user;
             this.status = "Checked Out";
             this.due_date = LocalDate.now().plusDays(14).toString();
+            if (!hold_queue.isEmpty() && user == getHoldQueueFirst()) {
+                hold_queue.removeFirst();
+            }
+
     }
 
     public void checkIn(User user){

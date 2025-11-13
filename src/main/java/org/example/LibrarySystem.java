@@ -5,37 +5,37 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class LibrarySystem {
-    Catalogue catalogue= new Catalogue();
+    Catalogue catalogue = new Catalogue();
     Users users = new Users();
     User active_user = null;
     Boolean power_on;
 
     //Modify System variables
-    LibrarySystem(){
-        catalogue.addBook(new Book("Great Gatsby", "F. Scott FitzGerald","Available"));
-        catalogue.addBook(new Book("To Kill a Mockingbird", "Harper Lee","Available"));
-        catalogue.addBook(new Book("1984", "George Orwell","Available"));
-        catalogue.addBook(new Book("Animal Farm", "George Orwell","Available"));
-        catalogue.addBook(new Book("To Kill a Mockingbird", "Harper Lee","Available"));
-        catalogue.addBook(new Book("1984", "George Orwell","Available"));
-        catalogue.addBook(new Book("Brave New World", "Aldous Huxley","Available"));
-        catalogue.addBook(new Book("Lord of the Flies", "William Golding","Available"));
-        catalogue.addBook(new Book("The Catcher in the Rye", "J.D. Salinger","Available"));
-        catalogue.addBook(new Book("The Hobbit", "J.R.R. Tolkien","Available"));
-        catalogue.addBook(new Book("The Fellowship of the Ring", "J.R.R. Tolkien","Available"));
-        catalogue.addBook(new Book("Pride and Prejudice", "Jane Austen","Available"));
-        catalogue.addBook(new Book("Wuthering Heights", "Emily Brontë","Available"));
-        catalogue.addBook(new Book("Jane Eyre", "Charlotte Brontë","Available"));
-        catalogue.addBook(new Book("The Great Gatsby", "F. Scott Fitzgerald","Available"));
-        catalogue.addBook(new Book("Moby-Dick", "Herman Melville","Available"));
-        catalogue.addBook(new Book("Dracula", "Bram Stoker","Available"));
-        catalogue.addBook(new Book("Frankenstein", "Mary Shelley","Available"));
-        catalogue.addBook(new Book("The Kite Runner", "Khaled Hosseini","Available"));
-        catalogue.addBook(new Book("The Da Vinci Code", "Dan Brown","Available"));
+    public LibrarySystem(){
+        catalogue.addBook(new Book("The Great Gatsby", "F. Scott Fitzgerald", "Available"));
+        catalogue.addBook(new Book("To Kill a Mockingbird", "Harper Lee", "Available"));
+        catalogue.addBook(new Book("1984", "George Orwell", "Available"));
+        catalogue.addBook(new Book("Pride and Prejudice", "Jane Austen", "Available"));
+        catalogue.addBook(new Book("The Hobbit", "J.R.R. Tolkien", "Available"));
+        catalogue.addBook(new Book("Harry Potter", "J.K. Rowling", "Available"));
+        catalogue.addBook(new Book("The Catcher in the Rye", "J.D. Salinger", "Available"));
+        catalogue.addBook(new Book("Animal Farm", "George Orwell", "Available"));
+        catalogue.addBook(new Book("Lord of the Flies", "William Golding", "Available"));
+        catalogue.addBook(new Book("Jane Eyre", "Charlotte Brontë", "Available"));
+        catalogue.addBook(new Book("Wuthering Heights", "Emily Brontë", "Available"));
+        catalogue.addBook(new Book("Moby Dick", "Herman Melville", "Available"));
+        catalogue.addBook(new Book("The Odyssey", "Homer", "Available"));
+        catalogue.addBook(new Book("Hamlet", "William Shakespeare", "Available"));
+        catalogue.addBook(new Book("War and Peace", "Leo Tolstoy", "Available"));
+        catalogue.addBook(new Book("The Divine Comedy", "Dante Alighieri", "Available"));
+        catalogue.addBook(new Book("Crime and Punishment", "Fyodor Dostoevsky", "Available"));
+        catalogue.addBook(new Book("Don Quixote", "Miguel de Cervantes", "Available"));
+        catalogue.addBook(new Book("The Iliad", "Homer", "Available"));
+        catalogue.addBook(new Book("Ulysses", "James Joyce", "Available"));
 
-        users.addUser(new User("Myla","1234567"));
-        users.addUser(new User("Sherma","1234567"));
-        users.addUser(new User("Shakra","1234567"));
+        users.addUser(new User("alice","pass123"));
+        users.addUser(new User("bob","pass456"));
+        users.addUser(new User("charlie","pass789"));
 
         power_on = true;
     }
@@ -52,6 +52,22 @@ public class LibrarySystem {
 
     public void powerOff(){ power_on = false; }
 
+    //Get System variables
+    public int getCatalogueSize() {
+        return catalogue.getCatalogueSize();
+    }
+
+    public int getUsersSize() {
+        return users.getUsersListSize();
+    }
+
+    public User getActive_user() {
+        return active_user;
+    }
+
+    public Catalogue getCatalogue() {
+        return catalogue;
+    }
 
     //Display some text
     public void display(String s){

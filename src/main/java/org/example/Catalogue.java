@@ -14,12 +14,28 @@ public class Catalogue {
         return catalogue.size();
     }
 
-    Book getBook(int index){
+    public Book getBook(int index){
         return catalogue.get(index);
+    }
+
+    public Book getBook(String title) {
+        for (Book book : catalogue) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                return book;
+            }
+        }
+        return null;
     }
 
     //Catalogue action
     public void addBook(Book book){
         catalogue.add(book);
+    }
+
+    public boolean allAvailable(){
+        for (Book book : catalogue) {
+            if(!book.getStatus().equals("Available")) return false;
+        }
+        return true;
     }
 }
