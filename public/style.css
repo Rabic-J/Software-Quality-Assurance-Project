@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+button {
+    margin: 5px;
+    padding: 10px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #ccc; /* Grey background */
+    color: #666;      /* Optional: darker text */
+    cursor: not-allowed; /* Show disabled cursor */
+}
+
+
+button:hover {
+    background: #0056b3;
+}
+
+
+button:disabled:hover {
+    background: #ccc; /* Keep grey on hover */
+}
+
+
+input {
+    margin: 5px;
+    padding: 8px;
+    width: 200px;
+}
+
+.book-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.book-title {
+  flex: 2;
+  font-weight: bold;
+}
+
+.book-author {
+  flex: 2;
+}
+
+.book-status {
+  flex: 1;
+  color: #555;
+}
+
+.book-due {
+  flex: 1;
+  color: #888;
+}
