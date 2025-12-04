@@ -1,13 +1,13 @@
 {
   "name": "express-library-full",
   "version": "1.0.0",
-  "description": "",
+  "description": "1. Install dependencies: npm install\r 2. npm install express@5.1.x\r 3. npm install cypress@15.x --save-dev",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "cy:open": "cypress open",
     "cy:run": "cypress run"
-},
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -16,6 +16,14 @@
     "express": "5.1.x"
   },
   "devDependencies": {
-    "cypress": "^15.7.0"
-  }
+    "cypress": "^15.7.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rabic-J/A1-scott-jackson-101194261.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rabic-J/A1-scott-jackson-101194261/issues"
+  },
+  "homepage": "https://github.com/Rabic-J/A1-scott-jackson-101194261#readme"
 }
