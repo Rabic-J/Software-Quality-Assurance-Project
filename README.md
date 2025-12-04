@@ -1,6 +1,6 @@
 ## Setup Instructions
 
-1. Install dependencies: npm install
+1. Install dependencies: npm init -y
 2. npm install express@5.1.x
 3. npm install cypress@15.x --save-dev
 
@@ -22,3 +22,4 @@ npm run cypress:run
 ## Which AI(s) were used
 
 Copilot
+
